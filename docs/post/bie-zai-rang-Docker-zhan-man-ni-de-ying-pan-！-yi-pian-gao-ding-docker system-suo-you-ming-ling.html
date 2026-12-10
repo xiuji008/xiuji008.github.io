@@ -39,7 +39,7 @@
 <meta property="og:url" content="https://xiuji008.github.io/post/bie-zai-rang-Docker-zhan-man-ni-de-ying-pan-%EF%BC%81-yi-pian-gao-ding-docker%20system-suo-you-ming-ling.html">
 <meta property="og:image" content="https://xiuji008.github.io/favicons/favicon.svg">
 <title>别再让Docker占满你的硬盘！一篇搞定docker system所有命令</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
 <meta name="referrer" content="no-referrer">
 
 </head>
@@ -154,7 +154,8 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <h3>1. <code class="notranslate">docker system df</code> - 查看磁盘使用情况</h3>
 <p><strong>最常用的命令</strong>，用于查看 Docker 占用了多少磁盘空间。</p>
 <h4>基本用法：</h4>
-<div class="highlight highlight-source-shell"><pre class="notranslate">docker system df</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">docker system df
+</code></pre>
 <p><strong>输出示例</strong>：</p>
 <pre class="notranslate"><code class="notranslate">TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
 Images          21        21        8.797GB   460.6MB (5%)
@@ -171,18 +172,20 @@ Build Cache     20        0         922.7MB   922.7MB
 <li><code class="notranslate">RECLAIMABLE</code>: 可以回收（删除）的空间大小及百分比</li>
 </ul>
 <h4>详细模式（显示每个对象）：</h4>
-<div class="highlight highlight-source-shell"><pre class="notranslate">docker system df -v</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">docker system df -v
+</code></pre>
 <p>这会列出每个镜像、容器、卷的具体信息，适合深入分析空间占用。</p>
 <p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/6029e735625cd6dd8c1d8c0a1481fbc4f07ab7c5fe2b859f0fa9579b255536b7/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f30352f31372f62633335613838653565386237323561366339336636363433373437323562652e706e67"><img src="https://camo.githubusercontent.com/6029e735625cd6dd8c1d8c0a1481fbc4f07ab7c5fe2b859f0fa9579b255536b7/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f30352f31372f62633335613838653565386237323561366339336636363433373437323562652e706e67" alt="" data-canonical-src="http://chevereto.xiuji.mynatapp.cc/images/2026/05/17/bc35a88e5e8b725a6c93f664374725be.png" style="max-width: 100%;"></a></p>
 <h4>实用示例：</h4>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 查看所有对象的详细信息，排序查看最大的镜像</span>
-docker system df -v <span class="pl-k">|</span> grep -A 10 <span class="pl-s"><span class="pl-pds">"</span>Images<span class="pl-pds">"</span></span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 查看所有对象的详细信息，排序查看最大的镜像
+docker system df -v | grep -A 10 "Images"
 
-<span class="pl-c"><span class="pl-c">#</span> 只查看镜像占用</span>
-docker system df <span class="pl-k">|</span> grep Images
+# 只查看镜像占用
+docker system df | grep Images
 
-<span class="pl-c"><span class="pl-c">#</span> 查看格式化的输出（JSON格式）</span>
-docker system df --format <span class="pl-s"><span class="pl-pds">"</span>json<span class="pl-pds">"</span></span></pre></div>
+# 查看格式化的输出（JSON格式）
+docker system df --format "json"
+</code></pre>
 <h3>2. <code class="notranslate">docker system prune</code> - 清理未使用对象</h3>
 <p><strong>清理命令</strong>，删除不再使用的 Docker 对象以释放空间。</p>
 <h4>完整参数表：</h4>
@@ -228,32 +231,34 @@ docker system df --format <span class="pl-s"><span class="pl-pds">"</span>json<s
 </tbody>
 </table></markdown-accessiblity-table>
 <h4>组合使用示例：</h4>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 1. 标准清理（最安全）</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 1. 标准清理（最安全）
 docker system prune
 
-<span class="pl-c"><span class="pl-c">#</span> 2. 清理所有未使用镜像（不清理卷）</span>
+# 2. 清理所有未使用镜像（不清理卷）
 docker system prune -a
 
-<span class="pl-c"><span class="pl-c">#</span> 3. 清理所有未使用镜像和卷（危险）</span>
+# 3. 清理所有未使用镜像和卷（危险）
 docker system prune -a --volumes
 
-<span class="pl-c"><span class="pl-c">#</span> 4. 自动确认，不询问</span>
+# 4. 自动确认，不询问
 docker system prune -f
 
-<span class="pl-c"><span class="pl-c">#</span> 5. 清理24小时前的资源</span>
-docker system prune --filter <span class="pl-s"><span class="pl-pds">"</span>until=24h<span class="pl-pds">"</span></span>
+# 5. 清理24小时前的资源
+docker system prune --filter "until=24h"
 
-<span class="pl-c"><span class="pl-c">#</span> 6. 清理带有特定标签的资源</span>
-docker system prune --filter <span class="pl-s"><span class="pl-pds">"</span>label=deprecated=true<span class="pl-pds">"</span></span></pre></div>
+# 6. 清理带有特定标签的资源
+docker system prune --filter "label=deprecated=true"
+</code></pre>
 <h4>过滤条件高级用法：</h4>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 清理超过指定时间的对象</span>
-docker system prune --filter <span class="pl-s"><span class="pl-pds">"</span>until=2026-01-01T00:00:00Z<span class="pl-pds">"</span></span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 清理超过指定时间的对象
+docker system prune --filter "until=2026-01-01T00:00:00Z"
 
-<span class="pl-c"><span class="pl-c">#</span> 组合多个条件（逻辑与）</span>
-docker system prune -a --filter <span class="pl-s"><span class="pl-pds">"</span>until=24h<span class="pl-pds">"</span></span> --filter <span class="pl-s"><span class="pl-pds">"</span>label!=keep<span class="pl-pds">"</span></span>
+# 组合多个条件（逻辑与）
+docker system prune -a --filter "until=24h" --filter "label!=keep"
 
-<span class="pl-c"><span class="pl-c">#</span> 排除某个标签的资源</span>
-docker system prune --filter <span class="pl-s"><span class="pl-pds">"</span>label!=important<span class="pl-pds">"</span></span></pre></div>
+# 排除某个标签的资源
+docker system prune --filter "label!=important"
+</code></pre>
 <h4>安全建议：</h4>
 <ul>
 <li><strong>生产环境</strong>：只用 <code class="notranslate">docker system prune</code>（不加 <code class="notranslate">-a</code> 和 <code class="notranslate">--volumes</code>）</li>
@@ -263,9 +268,10 @@ docker system prune --filter <span class="pl-s"><span class="pl-pds">"</span>lab
 <h3>3. <code class="notranslate">docker system info</code> - 系统信息</h3>
 <p>显示 Docker 引擎和主机的详细信息。</p>
 <h4>基本用法：</h4>
-<div class="highlight highlight-source-shell"><pre class="notranslate">docker system info
-<span class="pl-c"><span class="pl-c">#</span> 或使用旧命令别名</span>
-docker info</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">docker system info
+# 或使用旧命令别名
+docker info
+</code></pre>
 <h4>输出内容包括：</h4>
 <ul>
 <li><strong>服务器版本</strong>：Docker Engine 版本号</li>
@@ -279,22 +285,24 @@ docker info</pre></div>
 <li><strong>容器运行时</strong>：runc, containerd 版本</li>
 </ul>
 <h4>实用示例：</h4>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 查看 Docker 根目录位置</span>
-docker info <span class="pl-k">|</span> grep <span class="pl-s"><span class="pl-pds">"</span>Docker Root Dir<span class="pl-pds">"</span></span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 查看 Docker 根目录位置
+docker info | grep "Docker Root Dir"
 
-<span class="pl-c"><span class="pl-c">#</span> 查看存储驱动和空间</span>
-docker info <span class="pl-k">|</span> grep -A 5 <span class="pl-s"><span class="pl-pds">"</span>Storage Driver<span class="pl-pds">"</span></span>
+# 查看存储驱动和空间
+docker info | grep -A 5 "Storage Driver"
 
-<span class="pl-c"><span class="pl-c">#</span> 查看当前运行的容器数量</span>
-docker info <span class="pl-k">|</span> grep <span class="pl-s"><span class="pl-pds">"</span>Containers:<span class="pl-pds">"</span></span>
+# 查看当前运行的容器数量
+docker info | grep "Containers:"
 
-<span class="pl-c"><span class="pl-c">#</span> 输出为JSON格式（便于脚本处理）</span>
-docker info --format <span class="pl-s"><span class="pl-pds">"</span>{{json .}}<span class="pl-pds">"</span></span>
-docker info -f <span class="pl-s"><span class="pl-pds">"</span>{{.ServerVersion}}<span class="pl-pds">"</span></span></pre></div>
+# 输出为JSON格式（便于脚本处理）
+docker info --format "{{json .}}"
+docker info -f "{{.ServerVersion}}"
+</code></pre>
 <h3>4. <code class="notranslate">docker system events</code> - 事件监控</h3>
 <p>实时监控 Docker 守护进程产生的事件。</p>
 <h4>基本用法：</h4>
-<div class="highlight highlight-source-shell"><pre class="notranslate">docker system events</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate">docker system events
+</code></pre>
 <h4>事件类型：</h4>
 <ul>
 <li><strong>容器事件</strong>：create, start, stop, kill, die, pause, unpause, delete</li>
@@ -304,26 +312,27 @@ docker info -f <span class="pl-s"><span class="pl-pds">"</span>{{.ServerVersion}
 <li><strong>守护进程事件</strong>：reload</li>
 </ul>
 <h4>实用示例：</h4>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 只监控容器相关事件</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 只监控容器相关事件
 docker system events --filter type=container
 
-<span class="pl-c"><span class="pl-c">#</span> 只监控镜像拉取事件</span>
+# 只监控镜像拉取事件
 docker system events --filter event=pull
 
-<span class="pl-c"><span class="pl-c">#</span> 监控特定容器的所有事件</span>
+# 监控特定容器的所有事件
 docker system events --filter container=my-container
 
-<span class="pl-c"><span class="pl-c">#</span> 监控带特定标签的事件</span>
+# 监控带特定标签的事件
 docker system events --filter label=com.example.env=production
 
-<span class="pl-c"><span class="pl-c">#</span> 只显示最近10条事件</span>
+# 只显示最近10条事件
 docker system events --since 10m
 
-<span class="pl-c"><span class="pl-c">#</span> 按时间范围过滤</span>
-docker system events --since <span class="pl-s"><span class="pl-pds">"</span>2026-01-01T00:00:00Z<span class="pl-pds">"</span></span> --until <span class="pl-s"><span class="pl-pds">"</span>2026-01-02T00:00:00Z<span class="pl-pds">"</span></span>
+# 按时间范围过滤
+docker system events --since "2026-01-01T00:00:00Z" --until "2026-01-02T00:00:00Z"
 
-<span class="pl-c"><span class="pl-c">#</span> 格式化输出（只显示时间和事件）</span>
-docker system events --format <span class="pl-s"><span class="pl-pds">"</span>{{.Time}} {{.Type}} {{.Action}}<span class="pl-pds">"</span></span></pre></div>
+# 格式化输出（只显示时间和事件）
+docker system events --format "{{.Time}} {{.Type}} {{.Action}}"
+</code></pre>
 <h3>5. <code class="notranslate">docker system dial-stdio</code> - 高级连接管理</h3>
 <p>这是一个相对底层的命令，用于与 Docker 守护进程建立双向流式连接。主要用于调试和开发场景。</p>
 <p><strong>使用场景</strong>：</p>
@@ -333,56 +342,61 @@ docker system events --format <span class="pl-s"><span class="pl-pds">"</span>{{
 <li>高级网络诊断</li>
 </ul>
 <p><strong>示例</strong>：</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 通常不直接使用，而是在插件中通过 API 调用</span>
-docker system dial-stdio</pre></div>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 通常不直接使用，而是在插件中通过 API 调用
+docker system dial-stdio
+</code></pre>
 <h2>实战组合技巧</h2>
 <h3>技巧1：清理前的预览</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 先查看占用情况</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 先查看占用情况
 docker system df
 
-<span class="pl-c"><span class="pl-c">#</span> 预览会被删除的内容（不实际删除）</span>
-docker system prune -a --volumes --dry-run  <span class="pl-c"><span class="pl-c">#</span> 注意：--dry-run 不是所有版本都支持</span>
-<span class="pl-c"><span class="pl-c">#</span> 替代方案：手动检查</span>
-docker container ls -a <span class="pl-k">|</span> grep Exited  <span class="pl-c"><span class="pl-c">#</span> 查看停止的容器</span>
-docker image ls -a  <span class="pl-c"><span class="pl-c">#</span> 查看所有镜像</span>
-docker volume ls -f dangling=true  <span class="pl-c"><span class="pl-c">#</span> 查看未使用的卷</span></pre></div>
+# 预览会被删除的内容（不实际删除）
+docker system prune -a --volumes --dry-run  # 注意：--dry-run 不是所有版本都支持
+# 替代方案：手动检查
+docker container ls -a | grep Exited  # 查看停止的容器
+docker image ls -a  # 查看所有镜像
+docker volume ls -f dangling=true  # 查看未使用的卷
+</code></pre>
 <h3>技巧2：定期自动清理（Cron任务）</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 编辑 crontab</span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 编辑 crontab
 crontab -e
 
-<span class="pl-c"><span class="pl-c">#</span> 每天凌晨2点清理（安全模式）</span>
-0 2 <span class="pl-k">*</span> <span class="pl-k">*</span> <span class="pl-k">*</span> /usr/bin/docker system prune -f
+# 每天凌晨2点清理（安全模式）
+0 2 * * * /usr/bin/docker system prune -f
 
-<span class="pl-c"><span class="pl-c">#</span> 每周日凌晨3点深度清理（保留最近7天）</span>
-0 3 <span class="pl-k">*</span> <span class="pl-k">*</span> 0 /usr/bin/docker system prune -a --filter <span class="pl-s"><span class="pl-pds">"</span>until=168h<span class="pl-pds">"</span></span> -f</pre></div>
+# 每周日凌晨3点深度清理（保留最近7天）
+0 3 * * 0 /usr/bin/docker system prune -a --filter "until=168h" -f
+</code></pre>
 <h3>技巧3：监控磁盘变化</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#</span> 实时监控 Docker 磁盘占用</span>
-watch -n 5 <span class="pl-s"><span class="pl-pds">'</span>docker system df<span class="pl-pds">'</span></span>
+<pre lang="bash" class="notranslate"><code class="notranslate"># 实时监控 Docker 磁盘占用
+watch -n 5 'docker system df'
 
-<span class="pl-c"><span class="pl-c">#</span> 记录空间变化到日志</span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-s"><span class="pl-pds">$(</span>date<span class="pl-pds">)</span></span>: <span class="pl-s"><span class="pl-pds">$(</span>docker system df <span class="pl-k">|</span> grep Images<span class="pl-pds">)</span></span><span class="pl-pds">"</span></span> <span class="pl-k">&gt;&gt;</span> disk-usage.log</pre></div>
+# 记录空间变化到日志
+echo "$(date): $(docker system df | grep Images)" &gt;&gt; disk-usage.log
+</code></pre>
 <h3>技巧4：一键清理脚本</h3>
-<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c"><span class="pl-c">#!</span>/bin/bash</span>
-<span class="pl-c"><span class="pl-c">#</span> docker-cleanup.sh - 安全的清理脚本</span>
+<pre lang="bash" class="notranslate"><code class="notranslate">#!/bin/bash
+# docker-cleanup.sh - 安全的清理脚本
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>当前磁盘占用:<span class="pl-pds">"</span></span>
+echo "当前磁盘占用:"
 docker system df
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>清理停止的容器、悬空镜像和未使用的网络...<span class="pl-pds">"</span></span>
+echo ""
+echo "清理停止的容器、悬空镜像和未使用的网络..."
 docker system prune -f
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>清理旧的构建缓存（7天以上）...<span class="pl-pds">"</span></span>
-docker builder prune -f --filter <span class="pl-s"><span class="pl-pds">"</span>until=168h<span class="pl-pds">"</span></span>
+echo ""
+echo "清理旧的构建缓存（7天以上）..."
+docker builder prune -f --filter "until=168h"
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>清理未使用的卷（需要确认）...<span class="pl-pds">"</span></span>
+echo ""
+echo "清理未使用的卷（需要确认）..."
 docker volume prune
 
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>
-<span class="pl-c1">echo</span> <span class="pl-s"><span class="pl-pds">"</span>清理完成！<span class="pl-pds">"</span></span>
-docker system df</pre></div>
+echo ""
+echo "清理完成！"
+docker system df
+</code></pre>
 <h2>最佳实践总结</h2>
 <markdown-accessiblity-table><table role="table">
 <thead>
