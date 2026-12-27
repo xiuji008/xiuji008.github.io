@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark_colorblind" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    <script src='https://xiuji008.github.io/plugins/gmeekVercount.js'></script><script src='https://xiuji008.github.io/plugins/lightbox.js'></script><script src='https://xiuji008.github.io/plugins/gmeekTOC.js'></script><script src='https://fastly.jsdelivr.net/npm/live2d-widgets@1.0.0/dist/autoload.js'></script>
+    <link rel="icon" href="https://xiuji008.github.io/favicons/favicon.svg"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="
+
+每到 AI 工具订阅快到期的时候，我总会发现积分或 token 还剩下不少。">
+<meta property="og:title" content="用闲置的 AI 积分，做了一个军事装备展示台">
+<meta property="og:description" content="
+
+每到 AI 工具订阅快到期的时候，我总会发现积分或 token 还剩下不少。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://xiuji008.github.io/post/yong-xian-zhi-de-%20AI%20-ji-fen-%EF%BC%8C-zuo-le-yi-ge-jun-shi-zhuang-bei-zhan-shi-tai.html">
+<meta property="og:image" content="https://xiuji008.github.io/favicons/favicon.svg">
+<title>用闲置的 AI 积分，做了一个军事装备展示台</title>
+
+<meta name="referrer" content="no-referrer">
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+<style>#postBody{font-size:20px}</style>
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">用闲置的 AI 积分，做了一个军事装备展示台</h1>
+<div class="title-right">
+    <a href="https://xiuji008.github.io" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+    <a href="https://github.com/xiuji008/xiuji008.github.io/issues/86" target="_blank" class="btn btn-invisible circle" title="Issue">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathIssue" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><p>每到 AI 工具订阅快到期的时候，我总会发现积分或 token 还剩下不少。放着也是过期，不如拿来做点有意思的东西。最近我就利用这些闲置积分，做了一个军事装备展示台，项目已经推送到 GitHub，欢迎军迷朋友们提提意见。</p>
+<p><strong>在线地址</strong>：<a href="https://xiuji008.github.io/showcase/" rel="nofollow">https://xiuji008.github.io/showcase/</a></p>
+<p><strong>GitHub 地址</strong>：<a href="https://github.com/xiuji008/showcase">https://github.com/xiuji008/showcase</a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/93f22776a7fda25acaa6d51d8434c06a6658fa29ac9821b0025c42e81b81753b/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f5f32303236313232375f3232343435302e706e67"><img src="https://camo.githubusercontent.com/93f22776a7fda25acaa6d51d8434c06a6658fa29ac9821b0025c42e81b81753b/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f5f32303236313232375f3232343435302e706e67" alt="_20261227_224450.png" data-canonical-src="http://chevereto.xiuji.mynatapp.cc/images/2026/12/27/_20261227_224450.png" style="max-width: 100%;"></a></p>
+<h2>起因：别让积分白白过期</h2>
+<p>订阅制 AI 工具的积分和 token 有个特点——到期清零。每次临近续费，看着还剩不少的额度，总有点不甘心。与其让它过期，不如找个实际项目把它用掉。作为一个军迷，我早就想做一个能离线浏览、能看 3D 外形的装备展示台，这次正好借着闲置积分把想法落地。</p>
+<h2>军事装备展示台是什么</h2>
+<p>这是一个「军事爱好者系列展示台」仓库。每个装备一个独立目录，纯静态单页，全部资源本地存放，双击 <code class="notranslate">index.html</code> 就能离线浏览。仓库根目录有一个聚合页，汇总全部入口，并通过 GitHub Pages 发布。</p>
+<p>目前收录了 17 个展示台，覆盖战斗机、轰炸机/运输机、航空母舰和水面舰艇四大类：</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th>类别</th>
+<th>展示台</th>
+<th>3D 透视台</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>战斗机</td>
+<td>歼-10 猛龙、歼-15 飞鲨、歼-20 威龙、歼-35 云龙</td>
+<td>有</td>
+</tr>
+<tr>
+<td>战斗机</td>
+<td>F-22 猛禽、F-35 闪电 II</td>
+<td>有</td>
+</tr>
+<tr>
+<td>战斗机</td>
+<td>苏-30 侧卫、苏-35 侧卫-E、苏-57</td>
+<td>有</td>
+</tr>
+<tr>
+<td>轰炸机 · 运输机</td>
+<td>图-160 白天鹅、运-20 鲲鹏</td>
+<td>有</td>
+</tr>
+<tr>
+<td>航空母舰</td>
+<td>辽宁舰、山东舰、福建舰、福特级</td>
+<td>有</td>
+</tr>
+<tr>
+<td>航空母舰</td>
+<td>尼米兹级</td>
+<td>无</td>
+</tr>
+<tr>
+<td>水面舰艇</td>
+<td>055 型驱逐舰</td>
+<td>有</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>每个展示台通常包含六大板块：Hero 首屏、3D 结构透视台、多角度图集、性能参数、型号谱系、实战/任务表现、发展历程。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/2513592255f21b5a06a8c9b90d4d7e148d9531c34040b8a23868197767022547/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f5f32303236313232375f3232353531312e706e67"><img src="https://camo.githubusercontent.com/2513592255f21b5a06a8c9b90d4d7e148d9531c34040b8a23868197767022547/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f5f32303236313232375f3232353531312e706e67" alt="_20261227_225511.png" data-canonical-src="http://chevereto.xiuji.mynatapp.cc/images/2026/12/27/_20261227_225511.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/622426e934fe6d21f6ccfe54dc782b98ed7f0f69063f3234b51ad1efa635aca2/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f5f32303236313232375f3232353335362e706e67"><img src="https://camo.githubusercontent.com/622426e934fe6d21f6ccfe54dc782b98ed7f0f69063f3234b51ad1efa635aca2/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f5f32303236313232375f3232353335362e706e67" alt="_20261227_225356.png" data-canonical-src="http://chevereto.xiuji.mynatapp.cc/images/2026/12/27/_20261227_225356.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/642363811b10cfa2b266f465cddd67ee8fa1bab611492f66578090481b7b8414/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f5f32303236313232375f3232353932352e706e67"><img src="https://camo.githubusercontent.com/642363811b10cfa2b266f465cddd67ee8fa1bab611492f66578090481b7b8414/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f5f32303236313232375f3232353932352e706e67" alt="_20261227_225925.png" data-canonical-src="http://chevereto.xiuji.mynatapp.cc/images/2026/12/27/_20261227_225925.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/0b2345c2c542e02f0b492ee3a19c6cb95ea1b028bb740a43b4ebe931e740dcca/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f5f32303236313232375f3233303032362e706e67"><img src="https://camo.githubusercontent.com/0b2345c2c542e02f0b492ee3a19c6cb95ea1b028bb740a43b4ebe931e740dcca/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f5f32303236313232375f3233303032362e706e67" alt="_20261227_230026.png" data-canonical-src="http://chevereto.xiuji.mynatapp.cc/images/2026/12/27/_20261227_230026.png" style="max-width: 100%;"></a></p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/c9bfc48261b155c4249af336394f2b4c78ee76eb7afe8c12c91a2875681b6dbc/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f666f726d6174696f6e2e706e67"><img src="https://camo.githubusercontent.com/c9bfc48261b155c4249af336394f2b4c78ee76eb7afe8c12c91a2875681b6dbc/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f666f726d6174696f6e2e706e67" alt="formation.png" data-canonical-src="http://chevereto.xiuji.mynatapp.cc/images/2026/12/27/formation.png" style="max-width: 100%;"></a></p>
+<h2>几个我觉得值得一提的设计</h2>
+<p><strong>1. 离线可开，单文件交付</strong></p>
+<p>每个站点的 <code class="notranslate">index.html</code> 是最终交付物，3D 控制台已经融合进去，全部图片本地存放，不依赖任何外部资源。双击就能看，很适合分享给朋友——不用装环境，不用联网，发个文件夹过去就行。</p>
+<p><strong>2. 3D 结构透视台</strong></p>
+<p>大部分站点都配了一个 3D 控制台，可以旋转、缩放查看装备外形。需要说明的是，这是科普示意，用的是公开外形和通用机构，不是工程图纸。3D 控制台的源码和复现链路单独放在 <code class="notranslate">TEARDOWN.md</code> 里，感兴趣的朋友可以研究。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/11a0015b4465f3de0b8e4221e594b2f45cb11f5953a94e5672dcca4f318940bb/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f5f32303236313232375f3233303333342e706e67"><img src="https://camo.githubusercontent.com/11a0015b4465f3de0b8e4221e594b2f45cb11f5953a94e5672dcca4f318940bb/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f5f32303236313232375f3233303333342e706e67" alt="_20261227_230334.png" data-canonical-src="http://chevereto.xiuji.mynatapp.cc/images/2026/12/27/_20261227_230334.png" style="max-width: 100%;"></a></p>
+<p><strong>3. 新增一个展示台的门槛很低</strong></p>
+<p>以任一现有站点为模板新建目录，在根目录聚合页的 <code class="notranslate">SITES</code> 数组里追加一条，放一张缩略图，再在 README 的表格里补一行，提交推送就自动发布。这个设计让后续扩充装备变得很轻。</p>
+<h2>关于图片和数据的说明</h2>
+<p>图集用的是公开实拍照片，版权归原摄影者与原发布机构所有，多数是各国军方公开影像。每个站点的 <code class="notranslate">images/README.md</code> 里有逐张来源清单。参数和文字整理自公开资料，仅供爱好者交流参考，与任何官方机构无关。</p>
+<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/d91c71cfcfdf3ab27009a16a7ec89917239da116e381e99ac95ef7f70c67f040/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f5f32303236313232375f3233303532362e706e67"><img src="https://camo.githubusercontent.com/d91c71cfcfdf3ab27009a16a7ec89917239da116e381e99ac95ef7f70c67f040/687474703a2f2f63686576657265746f2e7869756a692e6d796e61746170702e63632f696d616765732f323032362f31322f32372f5f32303236313232375f3233303532362e706e67" alt="_20261227_230526.png" data-canonical-src="http://chevereto.xiuji.mynatapp.cc/images/2026/12/27/_20261227_230526.png" style="max-width: 100%;"></a></p>
+<h2>欢迎共建</h2>
+<p>这个项目的初衷很简单：把快过期的 AI 积分用掉，顺便做点自己感兴趣的东西。如果你也是军迷，欢迎看看，提提意见。比如：</p>
+<ul>
+<li>哪些装备值得补充？现在战斗机已经比较全了，舰艇方面还有不少空间。</li>
+<li>3D 透视台的表现方式有没有可以改进的地方？</li>
+<li>参数和文案有没有不准确的地方？</li>
+</ul>
+<p>项目地址再放一次：</p>
+<ul>
+<li>在线体验：<a href="https://xiuji008.github.io/showcase/" rel="nofollow">https://xiuji008.github.io/showcase/</a></li>
+<li>源码仓库：<a href="https://github.com/xiuji008/showcase">https://github.com/xiuji008/showcase</a></li>
+</ul></div>
+<div style="font-size:small;margin-top:8px;float:right;">🔥 转载文章请注明出处及原文链接，谢谢！🔥 ✨修己xj✨</div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://xiuji008.github.io">修己xj</a></div>
+<div id="footer2">
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if("12/15/2025"!=""){
+    var startSite=new Date("12/15/2025");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","xiuji008/xiuji008.github.io");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+<script async src='//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js'></script>
+
+</html>
